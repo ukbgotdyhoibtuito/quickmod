@@ -1,0 +1,153 @@
+/* ==========================================================
+   Dutkyobot 공통 스타일 — index · clickto3d (dai) / index (quickmod)
+   두 레포에 같은 파일을 둡니다. 수정하면 양쪽을 함께 맞춰 주세요.
+========================================================== */
+
+/* ==========================================================
+   디자인 토큰
+   - Tailwind config의 색상과 값을 맞춰서, CSS 쪽에서도
+     같은 색을 하드코딩 없이 재사용한다.
+========================================================== */
+:root {
+    --c-mint: #21D67A;
+    --c-blue: #3B9EFF;
+    --c-red: #EF4444;
+    --c-amber: #F5A623;
+
+    --dur-header: 0.5s;
+    --ease-header: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: #000000;
+    color: #FFFFFF;
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--c-blue);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ==========================================================
+   헤더: 스크롤에 따라 풀와이드 바 <-> 플로팅 알약으로 전환
+========================================================== */
+#site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    transition: padding var(--dur-header) var(--ease-header);
+}
+
+#header-inner {
+    width: 100%;
+    max-width: 100%;
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0;
+
+    transition: all var(--dur-header) var(--ease-header);
+}
+
+#header-content {
+    width: 100%;
+    max-width: 64rem;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#site-header.is-floating {
+    padding: 1rem;
+}
+
+#site-header.is-floating #header-inner {
+    max-width: 64rem;
+    border-radius: 9999px;
+
+    background: linear-gradient(180deg, rgba(30, 30, 34, 0.65) 0%, rgba(24, 24, 27, 0.65) 100%);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 16px 32px -8px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.02);
+}
+
+/* ==========================================================
+   공통 컴포넌트
+========================================================== */
+
+/* 폴백 다이어그램 가로 스크롤 영역 커스텀 스크롤바 */
+.themed-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #3A3A40 #18181B;
+}
+
+.themed-scrollbar::-webkit-scrollbar {
+    height: 6px;
+}
+
+.themed-scrollbar::-webkit-scrollbar-track {
+    background: #18181B;
+    border-radius: 9999px;
+}
+
+.themed-scrollbar::-webkit-scrollbar-thumb {
+    background: #3A3A40;
+    border-radius: 9999px;
+}
+
+.themed-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #55555C;
+}
+
+.card {
+    background: #18181B;
+    border: 1px solid #2A2A2E;
+    border-radius: 28px;
+    transition: border-color 0.2s ease;
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.invite-btn {
+    transition: opacity 0.2s ease;
+}
+
+.invite-btn:hover {
+    opacity: 0.88;
+}
+
+.gradient-brand {
+    background: linear-gradient(135deg, var(--c-mint) 0%, var(--c-blue) 100%);
+}
+
+/* 모션 줄이기 설정을 켠 사용자는 전환 효과를 끈다 */
+@media (prefers-reduced-motion: reduce) {
+    #site-header,
+    #header-inner,
+    * {
+        transition: none !important;
+    }
+}
