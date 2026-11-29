@@ -14,6 +14,7 @@
 
     <link rel="stylesheet" href="site.css">
     
+    <script src="site.js" defer></script>
     <link rel="stylesheet" href="tailwind.css">
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased">
@@ -77,23 +78,6 @@
             </div>
         </div>
     </footer>
-
-
-    <script>
-    /* 헤더: 스크롤 위치에 따라 플로팅 스타일 전환 */
-    (function () {
-        var header = document.getElementById("site-header");
-        if (!header) return;
-
-        window.addEventListener(
-            "scroll",
-            function () {
-                header.classList.toggle("is-floating", window.scrollY > 20);
-            },
-            { passive: true }
-        );
-    })();
-    </script>
 
 </body>
 </html>
