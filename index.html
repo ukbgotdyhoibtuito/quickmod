@@ -118,7 +118,7 @@
         <!-- ============================== Hero ============================== -->
         <section class="mb-28">
 
-            <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-16 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-16 items-start">
 
                 <div>
                     <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-tight">
@@ -146,7 +146,7 @@
 
                 <!-- 예시 알림 (JS로 순환 재생, #mock-* 요소는 하단 script 참조) -->
                 <div class="card p-6 sm:p-7 overflow-hidden">
-                    <div id="mock-wrap" class="transition-opacity duration-500 min-h-[470px] sm:min-h-[440px]">
+                    <div id="mock-wrap" class="h-[590px] sm:h-[540px]">
 
                         <div class="flex items-start gap-3 mb-4">
                             <div class="w-9 h-9 rounded-full bg-bg border border-line flex items-center justify-center text-mute text-xs shrink-0">
@@ -172,7 +172,7 @@
                                     <span class="text-mute text-[11px]">오후 9:14</span>
                                 </div>
                                 <div id="mock-bot-status" class="text-mute text-[13px] leading-relaxed mt-0.5 min-h-[1.4em]"></div>
-                                <div id="mock-embed" class="hidden mt-2 rounded-lg bg-bg border border-line border-l-4 border-l-[#E74C3C] p-3">
+                                <div id="mock-embed" class="invisible opacity-0 transition-opacity duration-500 mt-2 rounded-lg bg-bg border border-line border-l-4 border-l-[#E74C3C] p-3">
                                     <div class="text-ink text-[13px] font-semibold">🚨 규칙 위반 의심</div>
                                     <div class="text-ink text-[15px] font-bold mt-1">QuickMod 감지 알림</div>
                                     <div class="text-[12px] leading-relaxed mt-2.5">
@@ -186,7 +186,7 @@
                                         <div class="text-ink font-semibold">💬 메시지</div>
                                         <div class="text-ink font-semibold mt-1.5">내용</div>
                                         <div id="mock-content" class="text-mute"></div>
-                                        <div id="mock-repeat" class="hidden">
+                                        <div id="mock-repeat" class="invisible">
                                             <div class="text-ink font-semibold mt-1.5">반복</div>
                                             <div id="mock-repeat-text" class="text-mute"></div>
                                         </div>
@@ -443,8 +443,7 @@
     var HERO_TIMING = {
         AFTER_USER_MSG: 700,
         REVIEWING: 1200,
-        HOLD_ALERT: 4200,
-        FADE_OUT: 400,
+        HOLD_ALERT: 6000,
     };
 
     var HERO_EXAMPLES = [
@@ -488,7 +487,7 @@
         function playExample(example) {
             userTextEl.textContent = example.user;
             statusEl.textContent = "";
-            embedEl.classList.add("hidden");
+            embedEl.classList.add("invisible", "opacity-0");
 
             return sleep(HERO_TIMING.AFTER_USER_MSG)
                 .then(function () {
@@ -501,28 +500,16 @@
                     reasonEl.textContent = example.reason;
                     contentEl.textContent = example.user;
                     channelEl.textContent = example.channel;
-                    repeatEl.classList.toggle("hidden", !example.repeats);
-                    repeatTextEl.textContent = "같은 내용을 " + example.repeats + "번 더 보냈어요";
-                    embedEl.classList.remove("hidden");
+                    repeatEl.classList.toggle("invisible", !example.repeats);
+                    repeatTextEl.textContent = "같은 내용을 " + (example.repeats || 0) + "번 더 보냈어요";
+                    embedEl.classList.remove("invisible", "opacity-0");
                     return sleep(HERO_TIMING.HOLD_ALERT);
                 });
         }
 
         function loop(index) {
-            wrap.style.opacity = "1";
-
             playExample(HERO_EXAMPLES[index]).then(function () {
-                var nextIndex = (index + 1) % HERO_EXAMPLES.length;
-
-                if (REDUCE_MOTION) {
-                    loop(nextIndex);
-                    return;
-                }
-
-                wrap.style.opacity = "0";
-                setTimeout(function () {
-                    loop(nextIndex);
-                }, HERO_TIMING.FADE_OUT);
+                loop((index + 1) % HERO_EXAMPLES.length);
             });
         }
 
