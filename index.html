@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>QuickMod | Dutkyobot</title>
-    <meta name="description" content="AI가 메시지를 읽고 규칙 위반을 알려주는 디스코드 관리 봇, QuickMod. 도배 감지부터 원클릭 처리까지.">
+    <meta name="description" content="서버 규칙에 어긋나는 메시지를 AI가 찾아 알려주는 디스코드 관리 봇, QuickMod. 알림의 버튼으로 바로 처리해요.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Dutkyobot">
     <meta property="og:title" content="QuickMod | Dutkyobot">
-    <meta property="og:description" content="AI가 메시지를 읽고 규칙 위반을 알려주는 디스코드 관리 봇, QuickMod. 도배 감지부터 원클릭 처리까지.">
+    <meta property="og:description" content="서버 규칙에 어긋나는 메시지를 AI가 찾아 알려주는 디스코드 관리 봇, QuickMod. 알림의 버튼으로 바로 처리해요.">
     <meta property="og:url" content="https://quickmod.dutkyobot.r-e.kr/">
     <meta property="og:image" content="https://dutkyobot.r-e.kr/service/og/quickmod.png">
     <meta property="og:image:width" content="1200">
@@ -126,8 +126,9 @@
                     </h1>
 
                     <p class="text-[15px] text-mute mt-5 leading-relaxed max-w-md">
-                        서버 규칙에 어긋나는 메시지를 AI가 찾아서 알림 채널로 바로 알려줘요.
-                        도배도 알아채고, 알림에서 버튼 한 번으로 처리까지 끝낼 수 있어요.
+                        서버 규칙에 어긋나는 메시지를 AI가 찾아서 알림 채널로 알려줘요.
+                        같은 말을 반복하는 도배도 알아채고, 처리는 알림의 버튼으로 바로 할 수 있어요.
+                        자동 제재는 하지 않아요.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3 mt-9">
@@ -145,7 +146,7 @@
 
                 <!-- 예시 알림 (JS로 순환 재생, #mock-* 요소는 하단 script 참조) -->
                 <div class="card p-6 sm:p-7 overflow-hidden">
-                    <div id="mock-wrap" class="transition-opacity duration-500 min-h-[236px]">
+                    <div id="mock-wrap" class="transition-opacity duration-500 min-h-[470px] sm:min-h-[440px]">
 
                         <div class="flex items-start gap-3 mb-4">
                             <div class="w-9 h-9 rounded-full bg-bg border border-line flex items-center justify-center text-mute text-xs shrink-0">
@@ -171,15 +172,33 @@
                                     <span class="text-mute text-[11px]">오후 9:14</span>
                                 </div>
                                 <div id="mock-bot-status" class="text-mute text-[13px] leading-relaxed mt-0.5 min-h-[1.4em]"></div>
-                                <div id="mock-embed" class="hidden mt-2 rounded-lg bg-bg border border-line border-l-4 border-l-[#F23F43] p-3">
-                                    <div class="text-ink text-[13px] font-semibold flex items-center gap-1.5">
-                                        <i class="fas fa-triangle-exclamation text-[#F23F43] text-xs"></i>
-                                        <span id="mock-embed-title"></span>
+                                <div id="mock-embed" class="hidden mt-2 rounded-lg bg-bg border border-line border-l-4 border-l-[#E74C3C] p-3">
+                                    <div class="text-ink text-[13px] font-semibold">🚨 규칙 위반 의심</div>
+                                    <div class="text-ink text-[15px] font-bold mt-1">QuickMod 감지 알림</div>
+                                    <div class="text-[12px] leading-relaxed mt-2.5">
+                                        <div class="text-ink font-semibold">📜 의심되는 규칙</div>
+                                        <div class="text-ink font-semibold mt-1.5">규칙</div>
+                                        <div id="mock-rule" class="text-mute"></div>
+                                        <div class="text-ink font-semibold mt-1.5">이유</div>
+                                        <div id="mock-reason" class="text-mute"></div>
                                     </div>
-                                    <div id="mock-embed-body" class="text-mute text-[12px] leading-relaxed mt-1.5"></div>
+                                    <div class="text-[12px] leading-relaxed mt-2.5">
+                                        <div class="text-ink font-semibold">💬 메시지</div>
+                                        <div class="text-ink font-semibold mt-1.5">내용</div>
+                                        <div id="mock-content" class="text-mute"></div>
+                                        <div id="mock-repeat" class="hidden">
+                                            <div class="text-ink font-semibold mt-1.5">반복</div>
+                                            <div id="mock-repeat-text" class="text-mute"></div>
+                                        </div>
+                                        <div class="text-ink font-semibold mt-1.5">채널</div>
+                                        <div id="mock-channel" class="text-blue"></div>
+                                        <div class="text-blue mt-1.5">메시지로 이동</div>
+                                    </div>
+                                    <div class="text-mute text-[10px] mt-2.5">QuickMod • 감지</div>
                                     <div class="flex flex-wrap gap-2 mt-3">
-                                        <span class="px-2.5 py-1 rounded-md bg-surface border border-line text-ink text-[11px] font-medium"><i class="fas fa-hourglass-half text-[10px] mr-1"></i>10분 타임아웃</span>
-                                        <span class="px-2.5 py-1 rounded-md bg-surface border border-line text-ink text-[11px] font-medium"><i class="fas fa-trash text-[10px] mr-1"></i>메시지 삭제</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-[#DA373C] text-white text-[11px] font-medium">⏳ 타임아웃 10분</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-discord text-white text-[11px] font-medium">🗑️ 글 삭제</span>
+                                        <span class="px-2.5 py-1 rounded-md bg-[#4E5058] text-white text-[11px] font-medium">무시</span>
                                     </div>
                                 </div>
                             </div>
@@ -199,13 +218,13 @@
             <div class="card p-8 sm:p-12">
 
                 <h2 class="text-2xl sm:text-3xl font-bold text-ink leading-snug">
-                    메시지가 올라오면,<br class="sm:hidden">
-                    AI가 읽고 바로 알려줘요.
+                    새 메시지를 모아서,<br class="sm:hidden">
+                    AI가 규칙과 대조해요.
                 </h2>
 
                 <p class="text-sm text-mute mt-3 max-w-lg leading-relaxed">
-                    검사할 채널의 메시지를 AI가 서버 규칙과 대조해요.
-                    위반으로 보이면 정해둔 알림 채널에 메시지 링크와 함께 보내줘요.
+                    3분마다 검사 채널의 새 메시지를 AI가 서버 규칙과 대조해요.
+                    위반이 의심되면 알림 채널에 메시지 링크와 함께 보내줘요.
                 </p>
 
                 <div class="mt-8 overflow-x-auto themed-scrollbar py-6 px-3 -mx-3">
@@ -261,7 +280,7 @@
                 </div>
 
                 <p class="text-xs text-mute mt-2">
-                    검토부터 처리까지 관리자가 자리를 비우지 않아도 흐름이 이어져요.
+                    자동 제재는 없어요. 처리는 항상 관리자가 알림의 버튼으로 결정해요.
                 </p>
 
             </div>
@@ -280,15 +299,15 @@
                     <i class="fas fa-wand-magic-sparkles text-ink mb-4 block"></i>
                     <h3 class="text-base font-bold text-ink">AI 규칙 위반 감지</h3>
                     <p class="text-sm text-mute mt-2 leading-relaxed">
-                        서버 규칙을 기준으로 메시지를 읽고, 위반으로 보이는 내용을 찾아내요.
+                        패널에 적어둔 서버 규칙(최대 20개)과 새 메시지를 대조해서, 위반이 의심되는 글을 찾아내요.
                     </p>
                 </div>
 
                 <div class="card p-7">
                     <i class="fas fa-bell text-ink mb-4 block"></i>
-                    <h3 class="text-base font-bold text-ink">알림 임베드와 메시지 링크</h3>
+                    <h3 class="text-base font-bold text-ink">근거가 담긴 알림</h3>
                     <p class="text-sm text-mute mt-2 leading-relaxed">
-                        위반이 감지되면 정해둔 채널에 임베드로 알려주고, 해당 메시지로 바로 이동할 수 있게 링크도 함께 보내요.
+                        어긴 규칙과 AI가 판단한 이유, 메시지 내용·작성자·채널, 그리고 해당 메시지로 가는 링크를 임베드로 보내줘요.
                     </p>
                 </div>
 
@@ -296,7 +315,7 @@
                     <i class="fas fa-hand-pointer text-ink mb-4 block"></i>
                     <h3 class="text-base font-bold text-ink">버튼으로 바로 처리</h3>
                     <p class="text-sm text-mute mt-2 leading-relaxed">
-                        알림에 달린 버튼으로 10분 타임아웃을 주거나 문제가 된 메시지를 지울 수 있어요.
+                        알림에서 10분 타임아웃, 글 삭제, 무시를 고를 수 있어요. 버튼은 해당 권한이 있는 사람만 쓸 수 있어요.
                     </p>
                 </div>
 
@@ -304,15 +323,15 @@
                     <i class="fas fa-layer-group text-ink mb-4 block"></i>
                     <h3 class="text-base font-bold text-ink">도배도 알아채요</h3>
                     <p class="text-sm text-mute mt-2 leading-relaxed">
-                        같은 말을 계속 반복하면 한 건으로 묶어서 검토하되, 몇 번이나 반복했는지까지 AI에게 알려줘요.
+                        같은 사람이 같은 내용을 반복하면 한 건으로 묶고, 몇 번 더 말했는지도 AI에게 알려줘요.
                     </p>
                 </div>
 
                 <div class="card p-7">
                     <i class="fas fa-sliders text-ink mb-4 block"></i>
-                    <h3 class="text-base font-bold text-ink">검토 강도 조절</h3>
+                    <h3 class="text-base font-bold text-ink">검토 강도 3단계</h3>
                     <p class="text-sm text-mute mt-2 leading-relaxed">
-                        설정 패널에서 검토를 얼마나 엄격하게 할지 고르고, 필요할 때 켜고 끌 수 있어요.
+                        약·중·강 중에서 서버 분위기에 맞게 고르고, 감지는 언제든 켜고 끌 수 있어요.
                     </p>
                 </div>
 
@@ -320,15 +339,39 @@
                     <i class="fas fa-server text-ink mb-4 block"></i>
                     <h3 class="text-base font-bold text-ink">서버마다 따로 설정</h3>
                     <p class="text-sm text-mute mt-2 leading-relaxed">
-                        여러 서버에서 쓸 수 있고, 검사할 채널과 알림 채널도 서버마다 따로 정해요.
+                        알림 채널, 검사 채널(최대 10개), 규칙을 서버마다 따로 정해요. 여러 서버에서 쓸 수 있어요.
+                    </p>
+                </div>
+
+                <div class="card p-7">
+                    <i class="fas fa-user-shield text-ink mb-4 block"></i>
+                    <h3 class="text-base font-bold text-ink">작성자 이름은 보내지 않아요</h3>
+                    <p class="text-sm text-mute mt-2 leading-relaxed">
+                        AI에게는 작성자 이름 대신 임시 이름만 전달해요.
+                    </p>
+                </div>
+
+                <div class="card p-7">
+                    <i class="fas fa-triangle-exclamation text-ink mb-4 block"></i>
+                    <h3 class="text-base font-bold text-ink">검사 못 한 구간도 알려줘요</h3>
+                    <p class="text-sm text-mute mt-2 leading-relaxed">
+                        안전 필터 등으로 AI가 결과를 내지 못하면, 위반 없음으로 넘기지 않고 알림 채널에 따로 알려줘요.
+                    </p>
+                </div>
+
+                <div class="card p-7">
+                    <i class="fas fa-terminal text-ink mb-4 block"></i>
+                    <h3 class="text-base font-bold text-ink">명령어는 딱 세 개</h3>
+                    <p class="text-sm text-mute mt-2 leading-relaxed">
+                        <span class="whitespace-nowrap px-1.5 py-0.5 rounded-md bg-white/10 border border-white/10 text-xs align-middle text-ink font-medium">/설정</span> 패널 하나로 모든 설정을 하고, <span class="whitespace-nowrap px-1.5 py-0.5 rounded-md bg-white/10 border border-white/10 text-xs align-middle text-ink font-medium">/청소</span>로 메시지를 지우고, <span class="whitespace-nowrap px-1.5 py-0.5 rounded-md bg-white/10 border border-white/10 text-xs align-middle text-ink font-medium">/핑</span>으로 상태를 확인해요.
                     </p>
                 </div>
 
                 <div class="card p-7 lg:col-span-3">
                     <i class="fas fa-key text-ink mb-4 block"></i>
-                    <h3 class="text-base font-bold text-ink">내 서버의 Gemini API 키로 운영</h3>
-                    <p class="text-sm text-mute mt-2 leading-relaxed max-w-2xl">
-                        서버장이나 관리자 권한이 있는 사람이 Google AI Studio의 Gemini API 키를 직접 등록해서 써요.
+                    <h3 class="text-base font-bold text-ink">서버의 Gemini API 키로 운영</h3>
+                    <p class="text-sm text-mute mt-2 leading-relaxed">
+                        서버장이나 관리자가 /설정 패널에서 Google AI Studio API 키를 직접 등록해요. 키는 암호화해서 저장하고 다시 볼 수 없어요. 검사한 메시지는 등록한 키를 통해 Google로 전송돼요.
                     </p>
                 </div>
 
@@ -400,25 +443,31 @@
     var HERO_TIMING = {
         AFTER_USER_MSG: 700,
         REVIEWING: 1200,
-        HOLD_ALERT: 3600,
+        HOLD_ALERT: 4200,
         FADE_OUT: 400,
     };
 
     var HERO_EXAMPLES = [
         {
             user: "야 너 진짜 한심하다 ㅋㅋ 게임 접어라",
-            title: "욕설·비하 표현 감지",
-            body: "특정 유저를 비하하는 표현이 포함되어 있어요. · #자유채팅 · 메시지로 이동",
+            rule: "다른 유저를 비하하거나 욕하지 않기",
+            reason: "특정 유저를 직접 비하하는 표현이 포함되어 있어요.",
+            repeats: 0,
+            channel: "#자유채팅",
         },
         {
-            user: "ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ (이 메시지를 12번 더 말함)",
-            title: "도배 감지",
-            body: "같은 내용이 짧은 시간에 반복되고 있어요. · #자유채팅 · 메시지로 이동",
+            user: "ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+            rule: "같은 내용을 반복해서 도배하지 않기",
+            reason: "같은 메시지가 짧은 시간에 여러 번 반복되고 있어요.",
+            repeats: 12,
+            channel: "#자유채팅",
         },
         {
             user: "무료 기프티콘 받아가세요 → 링크 클릭",
-            title: "스팸·홍보 의심",
-            body: "서버 규칙에서 금지한 외부 링크 홍보로 보여요. · #잡담 · 메시지로 이동",
+            rule: "허락 없이 외부 링크를 홍보하지 않기",
+            reason: "외부 링크로 유도하는 홍보성 메시지로 보여요.",
+            repeats: 0,
+            channel: "#잡담",
         },
     ];
 
@@ -427,8 +476,12 @@
         var userTextEl = document.getElementById("mock-user-text");
         var statusEl = document.getElementById("mock-bot-status");
         var embedEl = document.getElementById("mock-embed");
-        var titleEl = document.getElementById("mock-embed-title");
-        var bodyEl = document.getElementById("mock-embed-body");
+        var ruleEl = document.getElementById("mock-rule");
+        var reasonEl = document.getElementById("mock-reason");
+        var contentEl = document.getElementById("mock-content");
+        var repeatEl = document.getElementById("mock-repeat");
+        var repeatTextEl = document.getElementById("mock-repeat-text");
+        var channelEl = document.getElementById("mock-channel");
 
         if (!wrap || !userTextEl || !statusEl || !embedEl) return;
 
@@ -439,13 +492,17 @@
 
             return sleep(HERO_TIMING.AFTER_USER_MSG)
                 .then(function () {
-                    statusEl.textContent = "🔍 AI가 메시지를 검토하는 중...";
+                    statusEl.textContent = "🔍 AI가 검토하는 중...";
                     return sleep(HERO_TIMING.REVIEWING);
                 })
                 .then(function () {
                     statusEl.textContent = "";
-                    titleEl.textContent = example.title;
-                    bodyEl.textContent = example.body;
+                    ruleEl.textContent = example.rule;
+                    reasonEl.textContent = example.reason;
+                    contentEl.textContent = example.user;
+                    channelEl.textContent = example.channel;
+                    repeatEl.classList.toggle("hidden", !example.repeats);
+                    repeatTextEl.textContent = "같은 내용을 " + example.repeats + "번 더 보냈어요";
                     embedEl.classList.remove("hidden");
                     return sleep(HERO_TIMING.HOLD_ALERT);
                 });
