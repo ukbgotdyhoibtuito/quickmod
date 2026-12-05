@@ -118,10 +118,10 @@
         <!-- ============================== Hero ============================== -->
         <section class="mb-28">
 
-            <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-16 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.05fr] gap-12 lg:gap-16 items-center">
 
                 <div>
-                    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-tight">
+                    <h1 class="text-[1.9rem] sm:text-[2.5rem] font-bold tracking-tight text-ink leading-tight whitespace-nowrap">
                         AI가 지켜보고,<br>QuickMod가 알려줘요.
                     </h1>
 
@@ -144,9 +144,9 @@
                     </div>
                 </div>
 
-                <!-- 예시 알림 (JS로 순환 재생, #mock-* 요소는 하단 script 참조) -->
+                <!-- 예시 알림 (실제 알림 임베드 구조) -->
                 <div class="card p-6 sm:p-7 overflow-hidden">
-                    <div id="mock-wrap" class="h-[590px] sm:h-[540px]">
+                    <div >
 
                         <div class="flex items-start gap-3 mb-4">
                             <div class="w-9 h-9 rounded-full bg-bg border border-line flex items-center justify-center text-mute text-xs shrink-0">
@@ -157,7 +157,7 @@
                                     <span class="text-ink text-sm font-semibold">유저</span>
                                     <span class="text-mute text-[11px]">오후 9:14</span>
                                 </div>
-                                <div id="mock-user-text" class="text-ink text-[13px] leading-relaxed mt-0.5"></div>
+                                <div class="text-ink text-[13px] leading-relaxed mt-0.5">ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ</div>
                             </div>
                         </div>
 
@@ -171,27 +171,26 @@
                                     <span class="text-[9px] font-bold bg-line text-mute px-1 py-[1px] rounded uppercase tracking-wide">봇</span>
                                     <span class="text-mute text-[11px]">오후 9:14</span>
                                 </div>
-                                <div id="mock-bot-status" class="text-mute text-[13px] leading-relaxed mt-0.5 min-h-[1.4em]"></div>
-                                <div id="mock-embed" class="invisible opacity-0 transition-opacity duration-500 mt-2 rounded-lg bg-bg border border-line border-l-4 border-l-[#E74C3C] p-3">
+                                                                <div class="mt-2 rounded-lg bg-bg border border-line border-l-4 border-l-[#E74C3C] p-3">
                                     <div class="text-ink text-[13px] font-semibold">🚨 규칙 위반 의심</div>
                                     <div class="text-ink text-[15px] font-bold mt-1">QuickMod 감지 알림</div>
                                     <div class="text-[12px] leading-relaxed mt-2.5">
                                         <div class="text-ink font-semibold">📜 의심되는 규칙</div>
                                         <div class="text-ink font-semibold mt-1.5">규칙</div>
-                                        <div id="mock-rule" class="text-mute"></div>
+                                        <div class="text-mute">같은 내용을 반복해서 도배하지 않기</div>
                                         <div class="text-ink font-semibold mt-1.5">이유</div>
-                                        <div id="mock-reason" class="text-mute"></div>
+                                        <div class="text-mute">같은 메시지가 짧은 시간에 여러 번 반복되고 있어요.</div>
                                     </div>
                                     <div class="text-[12px] leading-relaxed mt-2.5">
                                         <div class="text-ink font-semibold">💬 메시지</div>
                                         <div class="text-ink font-semibold mt-1.5">내용</div>
-                                        <div id="mock-content" class="text-mute"></div>
-                                        <div id="mock-repeat" class="invisible">
+                                        <div class="text-mute">ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ</div>
+                                        <div>
                                             <div class="text-ink font-semibold mt-1.5">반복</div>
-                                            <div id="mock-repeat-text" class="text-mute"></div>
+                                            <div class="text-mute">같은 내용을 12번 더 보냈어요</div>
                                         </div>
                                         <div class="text-ink font-semibold mt-1.5">채널</div>
-                                        <div id="mock-channel" class="text-blue"></div>
+                                        <div class="text-blue">#자유채팅</div>
                                         <div class="text-blue mt-1.5">메시지로 이동</div>
                                     </div>
                                     <div class="text-mute text-[10px] mt-2.5">QuickMod • 감지</div>
@@ -438,86 +437,7 @@
     }
 
     /* ==========================================================
-       1) 히어로 예시 알림 (메시지 → AI 검토 → 알림 임베드)
-    ========================================================== */
-    var HERO_TIMING = {
-        AFTER_USER_MSG: 700,
-        REVIEWING: 1200,
-        HOLD_ALERT: 6000,
-    };
-
-    var HERO_EXAMPLES = [
-        {
-            user: "야 너 진짜 한심하다 ㅋㅋ 게임 접어라",
-            rule: "다른 유저를 비하하거나 욕하지 않기",
-            reason: "특정 유저를 직접 비하하는 표현이 포함되어 있어요.",
-            repeats: 0,
-            channel: "#자유채팅",
-        },
-        {
-            user: "ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
-            rule: "같은 내용을 반복해서 도배하지 않기",
-            reason: "같은 메시지가 짧은 시간에 여러 번 반복되고 있어요.",
-            repeats: 12,
-            channel: "#자유채팅",
-        },
-        {
-            user: "무료 기프티콘 받아가세요 → 링크 클릭",
-            rule: "허락 없이 외부 링크를 홍보하지 않기",
-            reason: "외부 링크로 유도하는 홍보성 메시지로 보여요.",
-            repeats: 0,
-            channel: "#잡담",
-        },
-    ];
-
-    function initHeroChat() {
-        var wrap = document.getElementById("mock-wrap");
-        var userTextEl = document.getElementById("mock-user-text");
-        var statusEl = document.getElementById("mock-bot-status");
-        var embedEl = document.getElementById("mock-embed");
-        var ruleEl = document.getElementById("mock-rule");
-        var reasonEl = document.getElementById("mock-reason");
-        var contentEl = document.getElementById("mock-content");
-        var repeatEl = document.getElementById("mock-repeat");
-        var repeatTextEl = document.getElementById("mock-repeat-text");
-        var channelEl = document.getElementById("mock-channel");
-
-        if (!wrap || !userTextEl || !statusEl || !embedEl) return;
-
-        function playExample(example) {
-            userTextEl.textContent = example.user;
-            statusEl.textContent = "";
-            embedEl.classList.add("invisible", "opacity-0");
-
-            return sleep(HERO_TIMING.AFTER_USER_MSG)
-                .then(function () {
-                    statusEl.textContent = "🔍 AI가 검토하는 중...";
-                    return sleep(HERO_TIMING.REVIEWING);
-                })
-                .then(function () {
-                    statusEl.textContent = "";
-                    ruleEl.textContent = example.rule;
-                    reasonEl.textContent = example.reason;
-                    contentEl.textContent = example.user;
-                    channelEl.textContent = example.channel;
-                    repeatEl.classList.toggle("invisible", !example.repeats);
-                    repeatTextEl.textContent = "같은 내용을 " + (example.repeats || 0) + "번 더 보냈어요";
-                    embedEl.classList.remove("invisible", "opacity-0");
-                    return sleep(HERO_TIMING.HOLD_ALERT);
-                });
-        }
-
-        function loop(index) {
-            playExample(HERO_EXAMPLES[index]).then(function () {
-                loop((index + 1) % HERO_EXAMPLES.length);
-            });
-        }
-
-        loop(0);
-    }
-
-    /* ==========================================================
-       2) 검토 흐름 다이어그램
+       검토 흐름 다이어그램
     ========================================================== */
     var FLOW_TIMING = {
         STEP: 1000,
@@ -604,7 +524,6 @@
     /* ==========================================================
        초기화
     ========================================================== */
-    initHeroChat();
     initFlowDiagram();
     </script>
 
